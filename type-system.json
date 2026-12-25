@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "defaults": {
+    "canonical": "int",
+    "rust": "i32"
+  },
+  "canonical": {
+    "primitives": [
+      {
+        "name": "bool",
+        "rustType": "bool",
+        "label": "bool",
+        "description": "Boolean value",
+        "keywords": ["boolean", "true", "false"]
+      },
+      {
+        "name": "int",
+        "rustType": "i64",
+        "label": "int",
+        "description": "Signed 64-bit integer",
+        "keywords": ["integer", "number"]
+      },
+      {
+        "name": "float",
+        "rustType": "f64",
+        "label": "float",
+        "description": "Finite floating-point number",
+        "keywords": ["number", "double"]
+      },
+      {
+        "name": "string",
+        "rustType": "String",
+        "label": "string",
+        "description": "UTF-8 text",
+        "keywords": ["str", "text"]
+      },
+      {
+        "name": "bytes",
+        "rustType": "Vec<u8>",
+        "label": "bytes",
+        "description": "Byte string",
+        "keywords": ["byte", "binary"]
+      },
+      {
+        "name": "any",
+        "rustType": "SaberValue",
+        "label": "any",
+        "description": "Any canonical JSON-compatible value",
+        "keywords": ["json", "dynamic", "mixed"]
+      }
+    ],
+    "resources": [
+      {
+        "name": "queue",
+        "rustType": null,
+        "label": "queue",
+        "description": "Queue resource variable",
+        "keywords": ["resource", "channel", "jobs"],
+        "scriptPin": false,
+        "variable": true
+      },
+      {
+        "name": "callable",
+        "rustType": null,
+        "label": "callable",
+        "description": "Callable resource",
+        "keywords": ["resource", "function"],
+        "scriptPin": false,
+        "variable": false
+      },
+      {
+        "name": "job",
+        "rustType": null,
+        "label": "job",
+        "description": "Asynchronous job resource",
+        "keywords": ["resource", "async"],
+        "scriptPin": false,
+        "variable": false
+      }
+    ],
+    "containers": [
+      {
+        "name": "list",
+        "rustType": "Vec",
+        "label": "list<T>",
+        "description": "Ordered list of one element type",
+        "keywords": ["array", "vector", "sequence"],
+        "scriptPin": true,
+        "variable": true
+      },
+      {
+        "name": "map",
+        "rustType": "HashMap",
+        "label": "map<string, T>",
+        "description": "String-keyed map with one value type",
+        "keywords": ["dict", "dictionary", "object", "hash"],
+        "scriptPin": true,
+        "variable": true
+      }
+    ]
+  },
+  "rustTypes": [
+    {"name": "bool", "label": "bool", "description": "Rust boolean", "canonical": "bool", "kind": "primitive", "keywords": ["boolean"]},
+    {"name": "i8", "label": "i8", "description": "Signed 8-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "i16", "label": "i16", "description": "Signed 16-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "i32", "label": "i32", "description": "Signed 32-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "i64", "label": "i64", "description": "Signed 64-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "i128", "label": "i128", "description": "Signed 128-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "isize", "label": "isize", "description": "Pointer-sized signed integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "u8", "label": "u8", "description": "Unsigned 8-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "u16", "label": "u16", "description": "Unsigned 16-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "u32", "label": "u32", "description": "Unsigned 32-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "u64", "label": "u64", "description": "Unsigned 64-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "u128", "label": "u128", "description": "Unsigned 128-bit integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "usize", "label": "usize", "description": "Pointer-sized unsigned integer → int", "canonical": "int", "kind": "primitive", "keywords": ["integer"]},
+    {"name": "f32", "label": "f32", "description": "32-bit float → float", "canonical": "float", "kind": "primitive", "keywords": ["float", "number"]},
+    {"name": "f64", "label": "f64", "description": "64-bit float → float", "canonical": "float", "kind": "primitive", "keywords": ["float", "number"]},
+    {"name": "String", "label": "String", "description": "Owned UTF-8 string → string", "canonical": "string", "kind": "primitive", "keywords": ["str", "text"]},
+    {"name": "&str", "label": "&str", "description": "Borrowed UTF-8 string → string", "canonical": "string", "kind": "primitive", "keywords": ["str", "string", "text"]},
+    {"name": "SaberValue", "label": "SaberValue", "description": "Dynamic canonical value → any", "canonical": "any", "kind": "primitive", "keywords": ["any", "json", "dynamic"]},
+    {"name": "Vec", "label": "Vec<T>", "description": "Growable vector → list<T>", "canonical": "list", "kind": "container", "keywords": ["array", "list", "vector"]},
+    {"name": "HashMap", "label": "HashMap<String, T>", "description": "Hash map → map<string, T>", "canonical": "map", "kind": "container", "keywords": ["map", "dict", "dictionary", "object"]},
+    {"name": "BTreeMap", "label": "BTreeMap<String, T>", "description": "Ordered map → map<string, T>", "canonical": "map", "kind": "container", "keywords": ["map", "dict", "dictionary", "object", "btree"]}
+  ],
+  "rustAliases": {
+    "bool": ["bool"],
+    "int": ["i8", "i16", "i32", "i64", "i128", "isize", "u8", "u16", "u32", "u64", "u128", "usize", "int"],
+    "float": ["f32", "f64", "float"],
+    "string": ["String", "&str", "str", "string"],
+    "bytes": ["bytes", "Bytes"],
+    "any": ["any", "SaberValue"],
+    "list": ["Vec", "list"],
+    "map": ["HashMap", "BTreeMap", "map"]
+  }
+}
