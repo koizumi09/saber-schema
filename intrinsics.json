@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 1,
+  "semanticsVersion": 1,
+  "intrinsics": [
+    {
+      "intrinsic": "bool.not",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "intrinsic": "bool.and",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "left",
+          "type": "bool"
+        },
+        {
+          "name": "right",
+          "type": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "intrinsic": "bool.or",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "left",
+          "type": "bool"
+        },
+        {
+          "name": "right",
+          "type": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "intrinsic": "int.add",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sum",
+          "type": "int"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "int.sub",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "difference",
+          "type": "int"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "int.mul",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "product",
+          "type": "int"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "int.div",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "quotient",
+          "type": "int"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "int.mod",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "remainder",
+          "type": "int"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "int.to_float",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "intrinsic": "float.add",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "type": "float"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sum",
+          "type": "float"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "float.sub",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "type": "float"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "difference",
+          "type": "float"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "float.mul",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "type": "float"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "product",
+          "type": "float"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "float.div",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "type": "float"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "quotient",
+          "type": "float"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "float.to_int",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "float"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "int"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "string.length",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "intrinsic": "string.concat",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "left",
+          "type": "string"
+        },
+        {
+          "name": "right",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "intrinsic": "string.slice",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "type": "int"
+        },
+        {
+          "name": "end",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "string.from_codepoint",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "codepoint",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "string.to_bytes",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bytes",
+          "type": "bytes"
+        }
+      ]
+    },
+    {
+      "intrinsic": "bytes.to_string",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "bytes.length",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "intrinsic": "bytes.concat",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "left",
+          "type": "bytes"
+        },
+        {
+          "name": "right",
+          "type": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        }
+      ]
+    },
+    {
+      "intrinsic": "bytes.slice",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        },
+        {
+          "name": "start",
+          "type": "int"
+        },
+        {
+          "name": "end",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "bytes.get",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        },
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "byte",
+          "type": "int"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "bytes.push",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        },
+        {
+          "name": "byte",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "bytes"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "list.length",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "list",
+          "type": "list<T>"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "intrinsic": "list.get",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "list",
+          "type": "list<T>"
+        },
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "list.set",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "list",
+          "type": "list<T>"
+        },
+        {
+          "name": "index",
+          "type": "int"
+        },
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "list",
+          "type": "list<T>"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "list.push",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "list",
+          "type": "list<T>"
+        },
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "list",
+          "type": "list<T>"
+        }
+      ]
+    },
+    {
+      "intrinsic": "map.length",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "intrinsic": "map.get",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        },
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "map.has",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        },
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "has",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "intrinsic": "map.set",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        },
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        }
+      ]
+    },
+    {
+      "intrinsic": "map.remove",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        },
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        }
+      ]
+    },
+    {
+      "intrinsic": "map.keys",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "map",
+          "type": "map<string, T>"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "keys",
+          "type": "list<string>"
+        }
+      ]
+    },
+    {
+      "intrinsic": "value.of",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "Value"
+        }
+      ]
+    },
+    {
+      "intrinsic": "value.tag",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "Value"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "intrinsic": "value.as",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "value",
+          "type": "Value"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "intrinsic": "equal",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "inputs": [
+        {
+          "name": "left",
+          "type": "T"
+        },
+        {
+          "name": "right",
+          "type": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equal",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "intrinsic": "less",
+      "exec": {
+        "in": 0,
+        "out": 0
+      },
+      "typeParams": [
+        "T"
+      ],
+      "typeConstraints": {
+        "T": [
+          "int",
+          "float",
+          "string",
+          "bytes"
+        ]
+      },
+      "inputs": [
+        {
+          "name": "left",
+          "type": "T"
+        },
+        {
+          "name": "right",
+          "type": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "less",
+          "type": "bool"
+        }
+      ]
+    }
+  ]
+}
