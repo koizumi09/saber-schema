@@ -8,6 +8,23 @@ Language-neutral schema shared by the Saber Foundry compiler and IDE repositorie
 containers, Rust type mappings, and type-picker metadata. Both the Python compiler
 and the TypeScript IDE load this file directly so those definitions cannot drift.
 
+## Catalog node identity fields
+
+`.saber` catalog node entries separate identity from implementation:
+
+- The node key under `nodes` is the canonical node name used by graph instances,
+  `.tests` suites, wire validation, and runtime traces.
+- `displayName` is an optional human-facing label (spaces allowed). It is purely
+  presentational and falls back to the node name.
+- `function` is an optional top-level script function name for script nodes. It
+  defaults to the node key and decouples the graph-facing node name from the
+  function declaration in `script`. Runtime invocation and signature checks use
+  the resolved function name; Rust function identifiers/keywords are validated
+  against `function`, not the node key.
+- `script` / `graph` keep pointing at the implementation file. Renaming a node
+  therefore only changes the node key and references unless the user explicitly
+  renames the script function or implementation file.
+
 ## Intrinsics (floor primitives)
 
 `intrinsics.json` is the source of truth for the language-neutral built-in
