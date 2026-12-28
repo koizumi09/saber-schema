@@ -22,6 +22,10 @@ The type system and intrinsics documents are versioned independently from the
 
 ## Versioning notes
 
+- `type-system.json` version 3: adds `dynamicPinType` (`dynamic`), the
+  runtime-typed Python script pin marker distinct from the dynamic canonical
+  value type `Value` (`dynamicType`). `dynamic` is only valid as a top-level
+  pin on Python script nodes and is validated at Python-to-Python boundaries.
 - `type-system.json` version 2: `any` is retired; dynamic data is `Value`
   (prelude enum). Canonical types/resources carry `valueClass`
   (`copy`, `immutable`, `shared`, `affine`, `linear`). `preludeTypes` lists the

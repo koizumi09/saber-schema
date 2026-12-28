@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "defaults": {
     "canonical": "int",
     "rust": "i32"
@@ -10,6 +10,7 @@
     "Error"
   ],
   "dynamicType": "Value",
+  "dynamicPinType": "dynamic",
   "canonical": {
     "primitives": [
       {
