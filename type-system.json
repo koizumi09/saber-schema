@@ -87,42 +87,17 @@
       {
         "name": "queue",
         "rustType": null,
-        "label": "queue",
-        "description": "Queue resource variable",
+        "label": "queue<T>",
+        "description": "Parameterized queue<T> shared capability holding immutable canonical Saber data values with copy-on-write semantics",
         "keywords": [
           "resource",
           "channel",
-          "jobs"
+          "buffer",
+          "data"
         ],
-        "scriptPin": false,
+        "scriptPin": true,
         "variable": true,
         "valueClass": "shared"
-      },
-      {
-        "name": "callable",
-        "rustType": null,
-        "label": "callable",
-        "description": "Callable resource",
-        "keywords": [
-          "resource",
-          "function"
-        ],
-        "scriptPin": false,
-        "variable": false,
-        "valueClass": "immutable"
-      },
-      {
-        "name": "job",
-        "rustType": null,
-        "label": "job",
-        "description": "Asynchronous job resource",
-        "keywords": [
-          "resource",
-          "async"
-        ],
-        "scriptPin": false,
-        "variable": false,
-        "valueClass": "linear"
       }
     ],
     "containers": [

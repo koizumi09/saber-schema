@@ -8,6 +8,16 @@ Language-neutral schema shared by the Saber Foundry compiler and IDE repositorie
 containers, Rust type mappings, and type-picker metadata. Both the Python compiler
 and the TypeScript IDE load this file directly so those definitions cannot drift.
 
+Canonical resources are shared runtime capabilities rather than ordinary script
+value types. The sole canonical resource is `queue<T>`, a parameterized, script-usable
+shared capability that stores immutable canonical Saber values with copy-on-write
+semantics. Its `label`/`description` describe the `queue<T>` data buffer, `scriptPin`
+and `variable` are both `true`, `valueClass` is `shared`, and `rustType` is `null`
+because a queue handle has no direct Rust value mapping. Queues are declared as
+variables (for example `queue<JobRequest>` or `queue<Value>`) with an optional
+`language` controlling type presentation and script access, not storage. Callable and
+job resource types are retired; queues are data buffers, not callable-job schedulers.
+
 ## Catalog node identity fields
 
 `.saber` catalog node entries separate identity from implementation:
